@@ -1,0 +1,61 @@
+.fields-section {
+  background: var(--color-bg-secondary);
+}
+
+.fields-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .fields-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .fields-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.field-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-align: left;
+}
+
+.field-card:hover {
+  transform: translateY(-5px);
+  background: rgba(30, 30, 35, 0.9);
+  border-color: rgba(239, 68, 68, 0.5); /* Brand red border on hover */
+  box-shadow: 0 10px 30px var(--color-brand-red-glow);
+}
+
+.field-icon-wrapper {
+  color: var(--color-brand-red);
+  background: rgba(239, 68, 68, 0.1);
+  padding: 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.field-title {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  color: var(--color-text-primary);
+}
+
+.field-desc {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}

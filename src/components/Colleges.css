@@ -1,0 +1,55 @@
+.colleges-section {
+  position: relative;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+}
+
+.colleges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .colleges-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.college-card {
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.college-card:hover {
+  transform: translateY(-5px);
+  background: rgba(30, 30, 35, 0.9);
+  border-color: var(--color-brand-blue);
+  box-shadow: 0 10px 30px var(--color-brand-blue-glow);
+}
+
+.college-icon {
+  color: var(--color-text-primary);
+  transition: color 0.3s ease;
+}
+
+.college-card:hover .college-icon {
+  color: var(--color-brand-blue);
+}
+
+.college-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+}
