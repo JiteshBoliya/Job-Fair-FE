@@ -8,26 +8,10 @@ import CompanyMarquee from './components/CompanyMarquee';
 import Colleges from './components/Colleges';
 import Fields from './components/Fields';
 import Footer from './components/Footer';
-import StudentRegistration from './components/StudentRegistration';
-import CompanyRegistration from './components/CompanyRegistration';
+import HomePage from './pages/HomePage';
+import StudentRegistration from './pages/StudentRegistration';
+import CompanyRegistration from './pages/CompanyRegistration';
 import './App.css';
-
-function HomePage() {
-  return (
-    <div className="app-container">
-      <Header />
-      <main>
-        <Hero />
-        <Stats />
-        <CompanyMarquee />
-        {/* <Timeline /> */}
-        <Colleges />
-        <Fields />
-      </main>
-      <Footer />
-    </div>
-  );
-}
 
 function App() {
   return (
