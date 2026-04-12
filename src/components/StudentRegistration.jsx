@@ -122,7 +122,7 @@ const StudentRegistration = () => {
 
         <div className="registration-form-container">
           <h1 className="form-title">Student Registration</h1>
-          <p className="form-subtitle">Register for the NextGen Job Fair</p>
+          <p className="form-subtitle">Register for the BMU Job Fair</p>
 
           <form onSubmit={handleSubmit} className="registration-form">
             <div className="form-group">

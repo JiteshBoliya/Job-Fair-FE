@@ -8,8 +8,8 @@ const Footer = () => {
       <div className="container footer-container">
         <div className="footer-brand">
           <div className="logo-container">
-            <Briefcase className="logo-icon" size={28} />
-            <span className="logo-text">NextGen<span className="text-gradient">Fair</span></span>
+            {/* <Briefcase className="logo-icon" size={28} /> */}
+            <span className="logo-text">BMU<span className="text-gradient">JobFair</span></span>
           </div>
           <div className="footer-content">
             <p className="footer-desc">
@@ -70,7 +70,7 @@ const Footer = () => {
       
       <div className="footer-bottom">
         <div className="container">
-          <p>&copy; {new Date().getFullYear()} NextGen Job Fair. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} BMU Job Fair. All rights reserved.</p>
         </div>
       </div>
     </footer>

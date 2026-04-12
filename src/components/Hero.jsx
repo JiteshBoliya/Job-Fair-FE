@@ -41,9 +41,9 @@ const Hero = () => {
             <button className="btn-primary glow-blue btn-large" onClick={handleSecureSpot}>
               Secure Your Spot <ArrowRight size={18} />
             </button>
-            <button className="btn-secondary glass-panel btn-large">
+            {/* <button className="btn-secondary glass-panel btn-large">
               View Schedule
-            </button>
+            </button> */}
           </div>
         </motion.div>
       </div>

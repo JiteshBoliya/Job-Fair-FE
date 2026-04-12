@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:5000/api/students";
+const API_URL = "https://job-fair-be.onrender.com/api/students";
 
 // Register Student
 export const registerStudent = async (formData) => {

@@ -22,7 +22,7 @@ const Header = () => {
         <div className="logo-container">
           <Link to="/" className="logo-link">
             {/* <Briefcase className="logo-icon" size={32} /> */}
-            <span className="logo-text">Job<span className="text-gradient">Fair</span></span>
+            <span className="logo-text">BMU<span className="text-gradient">JobFair</span></span>
           </Link>
         </div>
 

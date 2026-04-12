@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Plus, Trash2 } from 'lucide-react';
+import { registerCompany } from '../services/companyService';
 import './CompanyRegistration.css';
 
 const CompanyRegistration = () => {
@@ -12,6 +13,8 @@ const CompanyRegistration = () => {
     sector: '',
     jobs: []
   });
+  const [loading, setLoading] = useState(false);
+  const [successMessage, setSuccessMessage] = useState('');
 
   const [currentJob, setCurrentJob] = useState({
     jobTitle: '',
@@ -64,15 +67,48 @@ const CompanyRegistration = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (formData.jobs.length === 0) {
       alert('Please add at least one job posting');
       return;
     }
-    // Handle form submission here
-    console.log('Company Registration Data:', formData);
-    alert('Registration submitted successfully!');
+
+    const payload = {
+      companyName: formData.companyName,
+      email: formData.email,
+      contactPerson: formData.contactPerson,
+      contactNumber: formData.contactNumber,
+      sector: formData.sector,
+      jobs: formData.jobs.map(({ id, ...job }) => ({ ...job }))
+    };
+
+    try {
+      setLoading(true);
+      setSuccessMessage('');
+      await registerCompany(payload);
+      setSuccessMessage('Company registration submitted successfully!');
+      setFormData({
+        companyName: '',
+        email: '',
+        contactPerson: '',
+        contactNumber: '',
+        sector: '',
+        jobs: []
+      });
+      setCurrentJob({
+        jobTitle: '',
+        vacancies: '',
+        minSalary: '',
+        jobLocation: '',
+        eligibilityCriteria: '',
+        qualification: ''
+      });
+    } catch (error) {
+      alert(error.message || 'Error occurred while submitting registration');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -85,7 +121,7 @@ const CompanyRegistration = () => {
 
         <div className="registration-form-container">
           <h1 className="form-title">Company Registration</h1>
-          <p className="form-subtitle">Register your company for the NextGen Job Fair</p>
+          <p className="form-subtitle">Register your company for the BMU Job Fair</p>
 
           <form onSubmit={handleSubmit} className="registration-form">
             <div className="form-group">
@@ -269,14 +305,18 @@ const CompanyRegistration = () => {
               {formData.jobs.length === 0 && (
                 <p className="no-jobs-message">No job postings added yet. Add at least one job to proceed.</p>
               )}
+
+              {successMessage && (
+                <p className="success-message">{successMessage}</p>
+              )}
             </div>
 
             <button 
               type="submit" 
               className="submit-btn"
-              disabled={formData.jobs.length === 0}
+              disabled={loading || formData.jobs.length === 0}
             >
-              Submit Registration
+              {loading ? 'Submitting...' : 'Submit Registration'}
             </button>
           </form>
         </div>
