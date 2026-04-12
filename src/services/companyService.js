@@ -15,3 +15,21 @@ export const registerCompany = async (companyData) => {
     throw error.response?.data || { message: 'Something went wrong while registering the company' };
   }
 };
+
+export const fetchCompanies = async () => {
+  try {
+    const response = await axios.get(`${API_URL}/get-companies`);
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || { message: 'Unable to fetch companies' };
+  }
+};
+
+export const fetchCompanyById = async (companyId) => {
+  try {
+    const response = await axios.get(`${API_URL}/${companyId}`);
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || { message: 'Unable to fetch company details' };
+  }
+};

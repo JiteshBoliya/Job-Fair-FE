@@ -20,3 +20,23 @@ export const registerStudent = async (formData) => {
     throw error.response?.data || { message: "Something went wrong" };
   }
 };
+
+// Fetch student list
+export const fetchStudents = async () => {
+  try {
+    const response = await axios.get(`${API_URL}/get-students`);
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || { message: "Unable to fetch students" };
+  }
+};
+
+// Fetch single student detail
+export const fetchStudentById = async (studentId) => {
+  try {
+    const response = await axios.get(`${API_URL}/${studentId}`);
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || { message: "Unable to fetch student details" };
+  }
+};

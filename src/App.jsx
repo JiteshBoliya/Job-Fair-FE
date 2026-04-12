@@ -11,6 +11,7 @@ import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import StudentRegistration from './pages/StudentRegistration';
 import CompanyRegistration from './pages/CompanyRegistration';
+import AdminPanel from './pages/AdminPanel';
 import './App.css';
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/student-registration" element={<StudentRegistration />} />
         <Route path="/company-registration" element={<CompanyRegistration />} />
+        <Route path="/admin" element={<AdminPanel />} />
       </Routes>
     </Router>
   );
