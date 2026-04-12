@@ -21,8 +21,8 @@ const Header = () => {
       <div className="container header-container">
         <div className="logo-container">
           <Link to="/" className="logo-link">
-            <Briefcase className="logo-icon" size={32} />
-            <span className="logo-text">NextGen<span className="text-gradient">Fair</span></span>
+            {/* <Briefcase className="logo-icon" size={32} /> */}
+            <span className="logo-text">Job<span className="text-gradient">Fair</span></span>
           </Link>
         </div>
 

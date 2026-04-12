@@ -20,7 +20,7 @@ function HomePage() {
         <Hero />
         <Stats />
         <CompanyMarquee />
-        <Timeline />
+        {/* <Timeline /> */}
         <Colleges />
         <Fields />
       </main>

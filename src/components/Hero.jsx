@@ -1,9 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import './Hero.css';
 
 const Hero = () => {
+  const navigate = useNavigate();
+
+  const handleSecureSpot = () => {
+    navigate('/student-registration');
+  };
   return (
     <section className="hero-section" id="about">
       <div className="hero-background">
@@ -18,8 +24,8 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <div className="badge glass-panel">
-            <span className="badge-dot"></span> NextGen Fair 2026 is LIVE
+          <div >
+            <img src="/assets/bmu_logo.png" alt="BMU Logo" />
           </div>
           
           <h1 className="hero-title">
@@ -32,7 +38,7 @@ const Hero = () => {
           </p>
           
           <div className="hero-actions">
-            <button className="btn-primary glow-blue btn-large">
+            <button className="btn-primary glow-blue btn-large" onClick={handleSecureSpot}>
               Secure Your Spot <ArrowRight size={18} />
             </button>
             <button className="btn-secondary glass-panel btn-large">
