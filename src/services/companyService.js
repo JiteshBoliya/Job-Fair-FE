@@ -27,7 +27,7 @@ export const fetchCompanies = async () => {
 
 export const fetchCompanyById = async (companyId) => {
   try {
-    const response = await axios.get(`${API_URL}/${companyId}`);
+    const response = await axios.get(`${API_URL}/get-company/${companyId}`);
     return response.data;
   } catch (error) {
     throw error.response?.data || { message: 'Unable to fetch company details' };

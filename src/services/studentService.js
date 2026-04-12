@@ -34,7 +34,7 @@ export const fetchStudents = async () => {
 // Fetch single student detail
 export const fetchStudentById = async (studentId) => {
   try {
-    const response = await axios.get(`${API_URL}/${studentId}`);
+    const response = await axios.get(`${API_URL}/get-student/${studentId}`);
     return response.data;
   } catch (error) {
     throw error.response?.data || { message: "Unable to fetch student details" };

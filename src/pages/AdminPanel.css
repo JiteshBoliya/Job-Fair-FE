@@ -94,13 +94,14 @@
 .detail-header h2 {
   margin: 0;
   font-size: 1.2rem;
+  color: #111827;
 }
 
 .admin-loading,
 .empty-state,
 .detail-empty,
 .no-preview {
-  color: #6b7280;
+  color: #4b5563;
   padding: 22px;
   border-radius: 16px;
   background: #f3f4f6;
@@ -139,11 +140,12 @@
 
 .list-item strong {
   font-size: 0.98rem;
+  color: #0f172a;
 }
 
 .list-item span {
   font-size: 0.84rem;
-  color: #6b7280;
+  color: #475569;
 }
 
 .detail-header {
@@ -153,7 +155,7 @@
 .detail-header span {
   display: inline-block;
   margin-top: 6px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .detail-row {
@@ -175,7 +177,45 @@
 
 .detail-row p {
   margin: 0;
-  color: #4b5563;
+  color: #334155;
+}
+
+.detail-table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 22px;
+}
+
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.detail-table th,
+.detail-table td {
+  padding: 14px 18px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.detail-table th {
+  width: 220px;
+  background: #eff6ff;
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.detail-table td {
+  color: #334155;
+}
+
+.detail-table tr:last-child td,
+.detail-table tr:last-child th {
+  border-bottom: none;
 }
 
 .resume-section {

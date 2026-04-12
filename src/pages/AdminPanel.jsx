@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { fetchCompanies, fetchCompanyById } from '../services/companyService';
 import { fetchStudents, fetchStudentById } from '../services/studentService';
 import './AdminPanel.css';
-import { color } from 'framer-motion';
 
 const AdminPanel = () => {
   const [activeTab, setActiveTab] = useState('students');
@@ -162,31 +161,31 @@ const AdminPanel = () => {
                   <h2>{selectedStudent.fullName || selectedStudent.name}</h2>
                   <span>{selectedStudent.enrollmentNo || selectedStudent.email}</span>
                 </div>
-                <div className="detail-row">
-                  <div>
-                    <strong>Course</strong>
-                    <p>{selectedStudent.course || 'N/A'}</p>
-                  </div>
-                  <div>
-                    <strong>College</strong>
-                    <p>{selectedStudent.collegeName || 'N/A'}</p>
-                  </div>
-                </div>
-                <div className="detail-row">
-                  <div>
-                    <strong>University</strong>
-                    <p>{selectedStudent.universityName || 'N/A'}</p>
-                  </div>
-                  <div>
-                    <strong>Contact</strong>
-                    <p>{selectedStudent.contactNumber || 'N/A'}</p>
-                  </div>
-                </div>
-                <div className="detail-row">
-                  <div className="full-width">
-                    <strong>Interested Technologies</strong>
-                    <p>{selectedStudent.interestedTechnologies?.join(', ') || 'N/A'}</p>
-                  </div>
+                <div className="detail-table-wrapper">
+                  <table className="detail-table">
+                    <tbody>
+                      <tr>
+                        <th>Course</th>
+                        <td>{selectedStudent.course || 'N/A'}</td>
+                      </tr>
+                      <tr>
+                        <th>College</th>
+                        <td>{selectedStudent.collegeName || 'N/A'}</td>
+                      </tr>
+                      <tr>
+                        <th>University</th>
+                        <td>{selectedStudent.universityName || 'N/A'}</td>
+                      </tr>
+                      <tr>
+                        <th>Contact Number</th>
+                        <td>{selectedStudent.contactNumber || 'N/A'}</td>
+                      </tr>
+                      <tr>
+                        <th>Interested Technologies</th>
+                        <td>{selectedStudent.interestedTechnologies?.join(', ') || 'N/A'}</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
                 <div className="resume-section">
                   <div className="resume-actions">
@@ -215,25 +214,31 @@ const AdminPanel = () => {
                 <h2>{selectedCompany.companyName || selectedCompany.name}</h2>
                 <span>{selectedCompany.sector || selectedCompany.email}</span>
               </div>
-              <div className="detail-row">
-                <div>
-                  <strong>Email</strong>
-                  <p>{selectedCompany.email || 'N/A'}</p>
-                </div>
-                <div>
-                  <strong>Contact Person</strong>
-                  <p>{selectedCompany.contactPerson || 'N/A'}</p>
-                </div>
-              </div>
-              <div className="detail-row">
-                <div>
-                  <strong>Contact Number</strong>
-                  <p>{selectedCompany.contactNumber || 'N/A'}</p>
-                </div>
-                <div>
-                  <strong>Sector</strong>
-                  <p>{selectedCompany.sector || 'N/A'}</p>
-                </div>
+              <div className="detail-table-wrapper">
+                <table className="detail-table">
+                  <tbody>
+                    <tr>
+                      <th>Email</th>
+                      <td>{selectedCompany.email || 'N/A'}</td>
+                    </tr>
+                    <tr>
+                      <th>Contact Person</th>
+                      <td>{selectedCompany.contactPerson || 'N/A'}</td>
+                    </tr>
+                    <tr>
+                      <th>Contact Number</th>
+                      <td>{selectedCompany.contactNumber || 'N/A'}</td>
+                    </tr>
+                    <tr>
+                      <th>Sector</th>
+                      <td>{selectedCompany.sector || 'N/A'}</td>
+                    </tr>
+                    <tr>
+                      <th>Jobs Posted</th>
+                      <td>{selectedCompany.jobs?.length > 0 ? selectedCompany.jobs.length : '0'}</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
               <div className="detail-row full-width">
                 <div>
