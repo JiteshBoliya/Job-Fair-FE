@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Upload } from 'lucide-react';
 import './StudentRegistration.css';
+import { registerStudent } from '../services/studentService';
 
 const StudentRegistration = () => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     enrollmentNo: '',
     fullName: '',
@@ -17,6 +19,8 @@ const StudentRegistration = () => {
   });
 
   const [technologyInput, setTechnologyInput] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [showSuccessPopup, setShowSuccessPopup] = useState(false);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -61,11 +65,51 @@ const StudentRegistration = () => {
     }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Handle form submission here
-    console.log('Student Registration Data:', formData);
-    alert('Registration submitted successfully!');
+  const handleSubmit = async (e) => {
+     e.preventDefault();
+    setLoading(true);
+
+    try {
+      const data = new FormData();
+
+      data.append("enrollmentNo", formData.enrollmentNo);
+      data.append("fullName", formData.fullName);
+      data.append("email", formData.email);
+      data.append("course", formData.course);
+      data.append("collegeName", formData.collegeName);
+      data.append("universityName", formData.universityName);
+      data.append("contactNumber", formData.contactNumber);
+
+      // Important: stringify array
+      data.append(
+        "interestedTechnologies",
+        JSON.stringify(formData.interestedTechnologies)
+      );
+
+      data.append("resume", formData.resume);
+
+      const res = await registerStudent(data);
+
+      // Show success popup
+      setShowSuccessPopup(true);
+
+      // Reset form
+      setFormData({
+        enrollmentNo: "",
+        fullName: "",
+        email: "",
+        course: "",
+        collegeName: "",
+        universityName: "",
+        contactNumber: "",
+        interestedTechnologies: [],
+        resume: null,
+      });
+    } catch (error) {
+      alert(error.message || "Error occurred");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -170,6 +214,7 @@ const StudentRegistration = () => {
               <div className="technology-input-group">
                 <input
                   type="text"
+                  name="technologyInput"
                   value={technologyInput}
                   onChange={(e) => setTechnologyInput(e.target.value)}
                   placeholder="Enter technology"
@@ -197,7 +242,8 @@ const StudentRegistration = () => {
               <div className="file-upload">
                 <input
                   type="file"
-                  id="resume"
+                  id="resume" 
+                  name="resume"
                   accept=".pdf"
                   onChange={handleFileChange}
                   required
@@ -214,12 +260,27 @@ const StudentRegistration = () => {
             <button 
               type="submit" 
               className="submit-btn"
-              disabled={formData.interestedTechnologies.length < 2}
+              disabled={formData.interestedTechnologies.length < 2 || loading}
             >
-              Submit Registration
+              {loading ? 'Submitting...' : 'Submit Registration'}
             </button>
           </form>
         </div>
+
+        {showSuccessPopup && (
+          <div className="success-popup-overlay">
+            <div className="success-popup">
+              <h2>Registration Successful!</h2>
+              <p>Your registration has been submitted successfully.</p>
+              <button 
+                onClick={() => navigate('/')} 
+                className="popup-btn"
+              >
+                Go to Home
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
